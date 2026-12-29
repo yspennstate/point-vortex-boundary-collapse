@@ -1,0 +1,470 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,longtable,array}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Collapse with the boundary for four point vortices in the disk},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\osc}{osc}
+\newcommand{\abs}[1]{\left|#1\right|}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{Collapse with the boundary\\for four point vortices in the disk}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership). Email: \texttt{yitzchak.shmalo@mail.huji.ac.il}}}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We consider four point vortices in the unit disk with strengths $b,d,1,-1$, where $b,d>0$ and $1<bd<6/5$. We construct solutions with a finite maximal time of existence $T$ along which the two vortices of strength $\pm1$ come arbitrarily close to the boundary as $t\to T$, and also return arbitrarily close to the centre, while the other two collide at the centre. Donati, Godard-Cadillac and Iftimie asked in effect whether such collapses with the boundary exist. Since three vortices never approach the boundary, the number four cannot be lowered. In the solutions the two vortices of strength $\pm1$ form a small dipole that travels repeatedly between the centre and the boundary, and each passage past the other two changes their separation by a small amount whose sign depends on a phase.
+\end{abstract}
+
+\section{Introduction}\label{s:intro}
+
+\leavevmode\hypertarget{def:system}{}\phantomsection\label{par:system}%
+Let $\mathbb D$ be the open unit disk in $\mathbb C$, and let $z_1,\dots,z_N$ be point vortices in $\mathbb D$ with real nonzero strengths $\gamma_1,\dots,\gamma_N$. After a rescaling of time the Kirchhoff--Routh system of the disk reads (see \cite{DGI,Sh})
+\begin{equation}\label{e:system}
+\dot z_i=-i\sum_{j\ne i}\frac{\gamma_j}{\overline{z_i-z_j}}-i\sum_{j}\frac{\gamma_j z_j}{1-\bar z_i z_j}.
+\end{equation}
+The first sum is the interaction of the vortices and the second one is produced by their images. The Hamiltonian and the angular impulse,
+\[
+H=\frac12\sum_i\gamma_i^2\log(1-\abs{z_i}^2)+\sum_{i<j}\gamma_i\gamma_jG(z_i,z_j),\qquad
+G(z,w)=\log\abs{\frac{1-\bar zw}{z-w}},\qquad J=\sum_i\gamma_i\abs{z_i}^2,
+\]
+are conserved, and \eqref{e:system} is $\dot z_i=(2i/\gamma_i)\,\partial H/\partial\bar z_i$. A solution is unique as long as the points are distinct and in $\mathbb D$. If $z(t)$ solves \eqref{e:system}, then so does $\overline{z(-t)}$, with the same values of $H$ and $J$, so the direction of time plays no role in what follows.
+
+Solutions of \eqref{e:system} need not exist for all time. Three vortices in the plane can reach a single point in finite time by a self-similar motion, and the configurations near this collapse are described in \cite{LKZ}; Grotto and Pappalettera \cite{GP} showed that such collapses persist under a sufficiently regular external perturbation. In bounded planar domains with $C^{2,\alpha}$ boundary, however, for almost every initial condition the solution is global, without collisions between vortices or with the boundary \cite{D}. Donati and Godard-Cadillac \cite{DG} proved H\"older regularity of the trajectories up to a collapse under a non-degeneracy hypothesis on the strengths, with a partial result of the same kind for the distance to the boundary. Collapse of three vortices on curved surfaces is studied in \cite{DKK}.
+
+A solution with maximal time $T$ has a \emph{collapse with the boundary} if $\liminf_{t\to T}\mathrm{dist}(z_i(t),\partial\mathbb D)=0$ for some $i$. Donati, Godard-Cadillac and Iftimie \cite{DGI} proved that in the disk and in the half-plane there is no such collapse when all strengths are positive, and wrote that it is not known whether collapses with the boundary of the domain exist. In bounded domains with $C^{2,1}$ boundary there is none when all strengths have the same sign, and there is none for three vortices with arbitrary nonzero strengths \cite{Sh}; for the half-plane and the quadrant the statement for three vortices was proved by Yang \cite{Y1,Y2}. Problem (2) of \cite[Section 11]{Sh} asks whether a vortex can reach the boundary in finite time when there are four or more vortices with strengths of both signs. We prove that it can.
+
+\begin{theorem}\label{t:main}
+Let $b,d>0$ with $1<bd<6/5$, and let $H_0$ be any real number. Consider four vortices $Y,Z,P,W$ in $\mathbb D$ with strengths $b,d,1,-1$. There are initial positions with $H=H_0$ and $J=0$ for which the maximal solution of \eqref{e:system} is defined on $[0,T)$ with $T<\infty$ and has the following behaviour as $t\to T$:
+\begin{enumerate}
+\item $Y(t)\to0$ and $Z(t)\to0$;
+\item for each of the vortices $P$ and $W$, the lower limit of its distance to $\partial\mathbb D$ is $0$ and the upper limit is $1$.
+\end{enumerate}
+\end{theorem}
+
+In words, the two vortices $Y,Z$ collide at the centre, while $P$ and $W$ keep travelling between the centre and the circle, and the closest distance to the circle on a round tends to zero as $t\to T$.
+
+Since no solution with three vortices approaches the boundary \cite{Sh}, the number four in Theorem~\ref{t:main} cannot be replaced by three. The strengths contain the group $\{1,-1\}$ of total strength zero. Some such group is needed for this behaviour: by a result of Donati and Godard-Cadillac \cite{DG}, in the form recalled in \cite[Section 1]{DGI}, if no nonempty group of strengths has total zero, then $\liminf\mathrm{dist}(z_i(t),\partial\mathbb D)=0$ implies $\lim\mathrm{dist}(z_i(t),\partial\mathbb D)=0$.
+
+We now describe the solutions. The pair $P,W$ has opposite strengths, and when its two points are close it moves as a small dipole along a nearly straight line. Let $u$ be the distance between $Y$ and $Z$, which are both near the centre. Energy conservation fixes the size of the dipole at about $R=e^{H_0}u^{bd}$, and since $bd>1$ this is much smaller than $u$. The dipole runs to the boundary, where its two points separate, travel along the circle in opposite directions, meet again and return. One such round takes a time of order $R$. When the dipole passes the pair $Y,Z$ it changes $\log u$ by
+\[
+8\pi(b+d)^2e^{-bd}e^{-(b+d)^2k^2}\Big(\frac Ru\Big)^4\sin2\theta+\dots,
+\]
+where $k$ measures the position of the centre of vorticity of $Y,Z$ and $\theta$ is the angle from $P-W$ to $Y-Z$ at the passage. Between two passages $Y-Z$ rotates through an angle of order $u^{bd-2}$. This phase is so sensitive to the initial data when $bd<6/5$ that the data can be chosen so that $\sin2\theta$ has the same sign at every passage. Reading the resulting solution in the direction of time in which $u$ decreases gives infinitely many passages in a finite time.
+
+Figure~\ref{f:sketch} shows the passage and the round trip.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.82,>=stealth,font=\small]
+\begin{scope}
+\draw[black,dotted] (0,0) circle (2.7);
+\node[black] at (0,-3.1) {near the centre};
+\fill[black] (-0.55,-0.32) circle (2.4pt) node[below left] {$Z$};
+\fill[black] (0.55,0.32) circle (2.4pt) node[above right] {$Y$};
+\draw[black] (-0.55,-0.32)--(0.55,0.32);
+\draw[black,->,thick] (-2.4,1.45)--(2.4,1.45);
+\draw[black,->,thick,densely dashed] (-2.4,1.05)--(2.4,1.05);
+\fill[black] (-0.2,1.45) circle (2.2pt) node[above] {$W$};
+\fill[black] (-0.2,1.05) circle (2.2pt) node[below] {$P$};
+\draw[black,dotted,->] (0,0)--(0,-1.5) node[right] {$P-W$};
+\draw[black,->] (0,-0.55) arc (-90:30:0.55);
+\node at (0.72,-0.34) {$\theta$};
+\end{scope}
+\begin{scope}[xshift=8cm]
+\draw[black] (0,0) circle (2.7);
+\node[black] at (0,-3.1) {one round trip in $\mathbb D$};
+\fill[black] (-0.09,-0.05) circle (1.8pt);
+\fill[black] (0.09,0.05) circle (1.8pt);
+\draw[black,->,thick] (0.3,0.08)--(2.3,0.08);
+\draw[black,->,thick,densely dashed] (0.3,-0.08)--(2.3,-0.08);
+\draw[black,->,thick] (2.3,0.08) .. controls (2.5,0.15) .. (2.53,0.35) arc (7.9:172.1:2.55) .. controls (-2.5,0.15) .. (-2.3,0.08);
+\draw[black,->,thick,densely dashed] (2.3,-0.08) .. controls (2.5,-0.15) .. (2.53,-0.35) arc (-7.9:-172.1:2.55) .. controls (-2.5,-0.15) .. (-2.3,-0.08);
+\draw[black,->,thick] (-2.3,0.08)--(-0.4,0.08);
+\draw[black,->,thick,densely dashed] (-2.3,-0.08)--(-0.4,-0.08);
+\node at (0,2.15) {$W$};
+\node at (0,-2.15) {$P$};
+\node at (1.3,0.42) {out};
+\node at (-1.3,0.42) {back};
+\end{scope}
+\end{tikzpicture}
+\caption{Schematic, not to scale. The path of $W$ is drawn solid and that of $P$ dashed. Left: the dipole $P,W$ passes the pair $Y,Z$; the phase $\theta$ is the angle from the direction of $P-W$ to that of $Y-Z$. Right: after a passage the dipole runs to the circle, the two vortices go round it in opposite directions, meet on the other side and return to the pair at the centre.}
+\label{f:sketch}
+\end{figure}
+
+Section~\ref{s:coord} introduces coordinates. Section~\ref{s:passage} treats one passage through the centre, Section~\ref{s:excursion} the excursion to the boundary, and Section~\ref{s:return} combines them into a return map. Theorem~\ref{t:main} is proved in Sections~\ref{s:paths} and~\ref{s:proof} by following curves of initial data.
+
+\section{Coordinates}\label{s:coord}
+
+From now on $N=4$, the vortices are $Y,Z,P,W$ with strengths $b,d,1,-1$, and $b,d$, $H_0$ are fixed with $1<bd<6/5$.
+
+\subsection{The kernel}
+\leavevmode\hypertarget{def:kernel}{}\phantomsection\label{par:kernel}%
+For $z\ne w$ with $1-\bar zw\ne0$ put
+\begin{equation}\label{e:kernel}
+\mathcal K(z,w)=\frac1{\overline{z-w}}+\frac{w}{1-\bar zw}=\frac{1-\abs w^2}{(\overline{z-w})(1-\bar zw)}.
+\end{equation}
+Thus $-i\gamma\,\mathcal K(z,w)$ is the velocity at $z$ produced by a vortex of strength $\gamma$ at $w$ together with its image; it carries the factor $1-\abs w^2$. With $V(z)=-i\sum_j\gamma_jz_j/(1-\bar zz_j)$, the sum over all four vortices, \eqref{e:system} can also be written as
+\begin{equation}\label{e:system2}
+\dot z_i=-i\sum_{j\ne i}\frac{\gamma_j}{\overline{z_i-z_j}}+V(z_i).
+\end{equation}
+
+\subsection{The pairs}
+\leavevmode\hypertarget{def:coords}{}\phantomsection\label{par:coords}%
+Put $p=bd$, $A=b+d$, $\mu=p/A$, and
+\[
+C=\frac{bY+dZ}{A},\quad h=Y-Z,\quad U=\abs h,\quad v=P-W,\quad r=\abs v,\quad x=\abs W,\quad y=\abs P.
+\]
+From now on $J=0$. Then, with $Q=A\abs C^2+\mu U^2$, $f=1-x^2$ and $g=1-y^2$,
+\begin{equation}\label{e:J}
+Q=b\abs Y^2+d\abs Z^2=x^2-y^2,\qquad g=f+Q,\qquad 2\,\mathrm{Re}(\bar vW)=-Q-r^2.
+\end{equation}
+
+\leavevmode\hypertarget{def:energy}{}\phantomsection\label{par:energy}%
+Since $\abs{1-\bar WP}^2=r^2+fg$, the part of $H$ which contains only $P$ and $W$ equals $\log m$, where
+\begin{equation}\label{e:m}
+m^{-2}=r^{-2}+(fg)^{-1}.
+\end{equation}
+Consequently $H=\log m-p\log U+E$, where
+\[
+E=\frac{b^2}2\log(1-\abs Y^2)+\frac{d^2}2\log(1-\abs Z^2)+p\log\abs{1-\bar YZ}+b\,[G(Y,P)-G(Y,W)]+d\,[G(Z,P)-G(Z,W)].
+\]
+We put $\lambda=e^{H_0}$. On the level $H=H_0$ we therefore have
+\begin{equation}\label{e:energy}
+m=\lambda U^pe^{-E}.
+\end{equation}
+
+\subsection{Entry states}
+\leavevmode\hypertarget{def:entry}{}\phantomsection\label{par:entry}%
+Let $\rho=1/4$, let $n=v/r$ be the direction of $v$, and let $q=\mathrm{Im}(W\bar n)$, so that $x^2=q^2+(\mathrm{Re}(W\bar n))^2$. An \emph{entry state} is a configuration with $H=H_0$, $J=0$, $x=\rho$, $q<0$ and $\abs C\le U$. We shall see that $x$ is decreasing there.
+
+\leavevmode\hypertarget{def:scales}{}\phantomsection\label{par:scales}%
+To an entry state with $U=u$ we attach the scales
+\[
+R=\lambda u^p,\qquad\varepsilon=\frac Ru,\qquad L=\frac{u^2}{R}.
+\]
+Then $u=\varepsilon L$, $R=\varepsilon^2L$ and $L/\varepsilon^4=\lambda^{-5}u^{6-5p}$. Since $1<p<6/5$, the three quantities $\varepsilon$, $L$ and $L/\varepsilon^4$ tend to $0$ as $u\to0$. All statements below are made for $u$ smaller than a number which depends only on $b,d,H_0$, and are uniform in the entry states. The letters $c$ and $K$ denote positive constants, small and large, which depend only on $b,d,H_0$, and $O(\cdot)$ and $o(\cdot)$ are understood in the same sense.
+
+\section{The passage through the centre}\label{s:passage}
+
+\leavevmode\hypertarget{def:passage}{}\phantomsection\label{par:passage}%
+We follow the solution from an entry state at $t=0$ until $t_1$, the first positive time at which $x=\rho$ again.
+
+\begin{lemma}\label{l:pass}
+The time $t_1$ exists and $t_1\le10R$. On $[0,t_1]$ one has $u/2\le U\le2u$, $R/2\le r\le2R$, $\abs C\le2u$, $x\ge\max(cL,\abs q)$ and $\dot q\ge1/(3R)$. There is exactly one time $t_c\in(0,t_1)$ with $q=0$, and at $t_1$ one has $q>0$ and $\dot x>0$. Moreover
+\begin{equation}\label{e:moments}
+\int_0^{t_1}x^{-j}\,dt\le K_jRL^{1-j}\qquad(j>1),
+\end{equation}
+and over $[0,t_1]$ the total variation of $v$ is $O(R\varepsilon^2)$, that of $\log U$ is $O(\varepsilon^4)$ and that of $C$ is $O(u\varepsilon^3)$. The times $t_c,t_1$ and the states at these times depend continuously on the entry state.
+\end{lemma}
+
+\begin{proof}
+We first estimate the state at the entry time and then extend the bounds along the solution by continuity.
+
+At $t=0$ we have $Q=O(u^2)$, so $y=\rho+O(u^2)$, and $f,g$ are bounded below. Hence $E=O(1)$, so $m=O(u^p)$ by \eqref{e:energy} and then $r=m(1+O(m^2))$ by \eqref{e:m}. For $\abs a\le Ku$ and $\abs z$ bounded below, $G(a,z)=-\log\abs z+\mathrm{Re}(a/z-\bar az)+O(u^2)$. Summing with the weights $b,d$ over $a=Y,Z$ and subtracting the values at $W$ from those at $P$ gives $E=O(u^2+ur)$, because $\log(y/x)=O(u^2)$. Therefore $r=R(1+O(u^2))$, and \eqref{e:J} gives $\mathrm{Re}(W\bar n)=-(Q+r^2)/(2r)=O(L)$. In particular $q=-\rho+O(L^2)$.
+
+Suppose that on some interval starting at $0$ we have $x\le\rho$, $u/2\le U\le2u$, $R/2\le r\le2R$, $\abs C\le 2u$ and $t\le10R$. By \eqref{e:J}, $x\ge\abs{\mathrm{Re}(W\bar n)}\ge Q/(2r)\ge\mu u^2/(16R)$, so $x\ge cL$. Also $\abs Y,\abs Z\le Ku=o(x)$ and $y/x\to1$. The interaction of $P$ and $W$ gives both of them the velocity $in/r$. Hence $\dot W=in/r+O(1/x)$. The difference $\dot v$ is the difference between the values at $P$ and at $W$ of the field produced by $Y,Z$ and by $V$, so $\abs{\dot v}\le KR/x^2$ and $\abs{\dot n}\le K/x^2$. Consequently
+\begin{equation}\label{e:q}
+\dot q=\mathrm{Im}(\dot W\bar n)+\mathrm{Im}(W\dot{\bar n})=\frac1r+O\Big(\frac1x\Big),\qquad \frac{d}{dt}x^2=\frac{2q}{r}+O(1).
+\end{equation}
+Since $R/L=\varepsilon^2\to0$, the first identity gives $\dot q\ge1/(3R)$.
+
+Next, \eqref{e:system2} gives
+\begin{equation}\label{e:h}
+\frac{\dot h}{h}=-\frac{iA}{U^2}+i\,\frac{\bar h}{h}\,\overline{\Big(\frac{v\,(Y+Z-P-W)}{\Pi}\Big)}+\frac{V(Y)-V(Z)}{h},
+\end{equation}
+\leavevmode\hypertarget{def:gaps}{}\phantomsection\label{par:gaps}%
+where $\Pi=(Y-P)(Y-W)(Z-P)(Z-W)$. The second term is $O(R/x^3)$. For the third one, the derivative of $V$ with respect to $\bar z$ at a point with $\abs z\le 2u$ is $-i\sum_j\gamma_jz_j^2/(1-\bar zz_j)^2$. Here $\sum_j\gamma_jz_j^2=bY^2+dZ^2+(P-W)(P+W)=O(u^2+R)$ and the remaining terms of the expansion in $\bar z$ are $O(u^2+uR)$. Hence
+\begin{equation}\label{e:hbound}
+\Big|\frac{\dot h}{h}+\frac{iA}{U^2}\Big|\le K\Big(\frac{R}{x^3}+R+u^2\Big).
+\end{equation}
+In $\dot C=(b\dot Y+d\dot Z)/A$ the interaction of $Y$ and $Z$ cancels. The pair $P,W$ contributes $O(R/x^2)$, and $V(Y),V(Z)$ are $O(u+R)$, since $V(0)=-i(AC+v)$. Hence
+\begin{equation}\label{e:Cbound}
+\abs{\dot C}\le K\Big(\frac R{x^2}+u+R\Big).
+\end{equation}
+
+While $x\le\rho$ we have $\abs q\le\rho$, so the interval considered lasts at most $3R\cdot2\rho<10R$. Since $\dot q\ge1/(3R)$ and $x\ge\max(cL,\abs q)$,
+\[
+\int x^{-j}\,dt\le 3R\int_{-\infty}^{\infty}\max(cL,\abs q)^{-j}\,dq\le K_jRL^{1-j}.
+\]
+Integrating the bound for $\dot v$ with $j=2$, \eqref{e:hbound} with $j=3$ and \eqref{e:Cbound} with $j=2$ gives the three variations, $O(R^2/L)=O(R\varepsilon^2)$ for $v$, $O(\varepsilon^4)$ for $\log U$, and $O(R^2/L+uR)=O(u\varepsilon^3)$ for $C$. Thus all the bounds assumed improve. All distances between the vortices are bounded below for fixed $u$ and the vortices stay in a compact part of $\mathbb D$, so the solution continues as long as $x\le\rho$, and $x$ returns to $\rho$. At that time \eqref{e:J} gives $\abs q=\rho+O(L^2)$, and \eqref{e:q} shows that $q>0$ and $\dot x>0$. There is one zero of $q$ and it is simple, as are the zeros of $x-\rho$, which gives the continuity.
+\end{proof}
+
+\begin{lemma}\label{l:drift}
+$C(t_1)-C(0)=o(u\varepsilon^4)$.
+\end{lemma}
+
+\begin{proof}
+\leavevmode\hypertarget{def:drift}{}\phantomsection\label{par:drift}%
+Write $C_0,v_0,r_0$ for the values at $t=0$. The velocity of a vortex at $a\in\{Y,Z\}$ produced by $P,W$, without images, is $-i\,\overline{v\,\varphi(a)}$ with $\varphi(a)=((a-P)(a-W))^{-1}$. Expanding $\varphi$ at $C$, the linear terms cancel in the average with weights $b/A$ and $d/A$, and the average equals $\varphi(C)+O(u^2/x^4)$. Moreover $\varphi(C)=(W-C)^{-2}(1+O(R/x))$. The relative errors $u^2/x^2$ and $R/x$ are $O(\varepsilon^2)$, and by Lemma~\ref{l:pass} the same is true of the errors made by replacing $v$ by $v_0$ and $C$ by $C_0$. Therefore
+\[
+\dot C=-i\,\overline{v_0\,(W-C_0)^{-2}}+O\Big(\frac{R}{x^2}\varepsilon^2+u+R\Big).
+\]
+On the other hand $\dot W=(iv_0/r_0^2)(1+O(\varepsilon^2))$, again by Lemma~\ref{l:pass}. Hence we may replace $v_0$ by $-ir_0^2\dot W$ with an error of the same order, and obtain
+\[
+\dot C=r_0^2\,\overline{\dot W\,(W-C_0)^{-2}}+O\Big(\frac{R}{x^2}\varepsilon^2+u+R\Big).
+\]
+The first term has the primitive $-r_0^2\,\overline{(W-C_0)^{-1}}$, and $\abs W=\rho$ at both ends, so it contributes $O(R^2)$. By \eqref{e:moments} the rest contributes $O(\varepsilon^2R^2/L+uR+R^2)$. All these terms are $o(u\varepsilon^4)$.
+\end{proof}
+
+It is essential here that the whole passage is taken: between $t_c$ and $t_1$ alone the drift can be of order $u\varepsilon^3$.
+
+\leavevmode\hypertarget{def:phase}{}\phantomsection\label{par:phase}%
+Let $\theta=\arg(h/n)$ at the time $t_c$, taken modulo $2\pi$, and let $k=\abs{C(0)}/u$. Put $M=8\pi A^2e^{-p}$.
+
+\begin{lemma}\label{l:change}
+$\log\big(U(t_1)/U(0)\big)=\varepsilon^4\big(Me^{-A^2k^2}\sin2\theta+o(1)\big)$.
+\end{lemma}
+
+\begin{proof}
+\leavevmode\hypertarget{def:change}{}\phantomsection\label{par:change}%
+It is enough to prove this along sequences of entry states with $u\to0$ for which $k\to k_*$ and $\theta\to\theta_*$. Rotate the disk so that $n=1$ at $t_c$, and put $t=t_c+u^2\tau$. At $\tau=0$ we have $q=0$, so $W=-(Q+r^2)/(2r)$, and therefore $W/L\to-\alpha$ with $\alpha=(\mu+Ak_*^2)/2$. By Lemma~\ref{l:pass}, $\dot W=(i/R)(1+o(1))$ for bounded $\tau$, so
+\[
+\frac vR\to1,\qquad\frac WL\to-\alpha+i\tau,\qquad\frac hu\to e^{i(\theta_*-A\tau)},
+\]
+the last limit by \eqref{e:hbound}. The real part of the first term on the right of \eqref{e:h} vanishes. The third term contributes $O((u^2+R)R)=o(\varepsilon^4)$ to the change of $\log U$. For the second term, $\abs q\ge L\abs\tau/3$ and $x\ge cL$, so after multiplication by $u^2/\varepsilon^4$ it is bounded by $K(L/x)^3\le K'(1+\abs\tau)^{-3}$. The range of $\tau$ tends to $\mathbb R$, since $R/u^2=1/L\to\infty$. Since $Y,Z=O(u)$ and $v=O(R)$ are $o(L)$, this term multiplied by $u^2/\varepsilon^4$ tends to
+\[
+2i\,e^{-2i\theta_*}\frac{e^{2iA\tau}}{(\alpha+i\tau)^3}.
+\]
+By closing the contour in the upper half-plane around the pole $\tau=i\alpha$ one finds, for $s>0$,
+\[
+\int_{-\infty}^{\infty}\frac{e^{is\tau}}{(\alpha+i\tau)^3}\,d\tau=\pi s^2e^{-s\alpha}.
+\]
+By dominated convergence, $\varepsilon^{-4}\log(U(t_1)/U(0))$ tends to
+\[
+\mathrm{Re}\big(2ie^{-2i\theta_*}\,4\pi A^2e^{-2A\alpha}\big)=8\pi A^2e^{-p-A^2k_*^2}\sin2\theta_*. \qedhere
+\]
+\end{proof}
+
+\leavevmode\hypertarget{def:time}{}\phantomsection\label{par:time}%
+For the phase we need the duration of each half of the passage with a relative error $O(L)$. For the half $[0,t_c]$ let $a=U(0)$, and for the half $[t_c,t_1]$ let $a=U(t_1)$; in both cases put $R_a=\lambda a^p$.
+
+\begin{lemma}\label{l:time}
+Each half has duration $R_a(\rho+O(L))$, and $\int U^{-2}dt$ over it equals $(R_a/a^2)(\rho+O(L))$.
+\end{lemma}
+
+\begin{proof}
+\leavevmode\hypertarget{def:klarge}{}\phantomsection\label{par:klarge}%
+Let $K_1$ be large and consider first the part where $\abs q\ge K_1L$. There $x$ is comparable to $\abs q$ and $\abs q/x=1+O(L^2/x^2)$, so \eqref{e:q} gives $\abs{\dot x}=r^{-1}(1+O(L^2/x^2+R/x))$, the sign of $\dot x$ being that of $q$. Integrating \eqref{e:hbound} from the outer end of the half gives $\abs{\log(U/a)}\le K(R^2/x^2+R^2)$. Also $E=O(u^2+R/x)$, since $\abs{G(a',P)-G(a',W)}\le Kr/x$ for $a'=Y,Z$. Now \eqref{e:energy} and \eqref{e:m} show that $r=R_a(1+O(R/x))$. Hence
+\[
+\Big|\frac{dt}{dx}\Big|=R_a\Big(1+O\Big(\frac{L^2}{x^2}+\frac Rx\Big)\Big).
+\]
+Integrating over $x$ from a value of order $L$ to $\rho$ gives the duration $R_a(\rho+O(L+R\abs{\log L}))$, and $R\abs{\log L}=\varepsilon^2L\abs{\log L}=o(L)$. The part with $\abs q\le K_1L$ lasts $O(RL)$ because $\dot q\ge1/(3R)$. This proves the first claim. The second one follows in the same way: on the outer part $U=a(1+O(R^2/x^2+R^2))$ and $\int_{cL}^{\rho}R^2x^{-2}dx=O(R^2/L)=o(L)$, and on the inner part $U=a(1+O(\varepsilon^4))$.
+\end{proof}
+
+\section{The excursion to the boundary}\label{s:excursion}
+
+\leavevmode\hypertarget{def:excursion}{}\phantomsection\label{par:excursion}%
+At time $t_1$ the dipole leaves the disk of radius $\rho$. Let $w=U(t_1)$, $s=\lambda w^p$, and note that $s=R(1+O(\varepsilon^4))$. Let $\phi=\arg W-\arg P$.
+
+\begin{lemma}\label{l:excursion}
+After a time $s\,(2-2\rho+\pi+O(L))$ the solution returns to $x=\rho$ with $\dot x<0$. During this time $\abs{C-C(t_1)}=O(us)$, $U=w(1+O(s^2))$, the arguments of $W$ and $v$ change by $O(1)$, and there is a moment at which $\phi=\pi$ and $1-x^2$, $1-y^2$ are $O(s)$.
+\end{lemma}
+
+\begin{proof}
+Suppose that from $t_1$ on we have $x\ge\rho$, $\abs C\le3u$, $w/2\le U\le2w$ and $t-t_1\le100s$. Then $y\ge\rho/2$ by \eqref{e:J}. For $\abs a\le Ku$ and $\abs z\ge\rho/4$,
+\[
+G(a,z)=\frac12\log\Big(1+\frac{(1-\abs a^2)(1-\abs z^2)}{\abs{a-z}^2}\Big),
+\]
+which is smooth in $z$ up to the circle and at most $K(1-\abs z^2)$. So $E=O(1)$, and by \eqref{e:energy} $m$ is comparable to $s$. By \eqref{e:m}, $m\le\min(r,\sqrt{fg})\le\sqrt2\,m$. Since $g-f=Q=O(u^2)=O(sL)$, it follows that $f,g\ge cs$, and that either $r=O(s)$, or $f$ and $g$ are both $O(s)$. In both cases $E=O(s)$, hence $m=\lambda U^p(1+O(s))$. In both cases, too, the velocity field $-i(\mathcal K(z,P)-\mathcal K(z,W))$ of the pair $P,W$ and its derivative in $\bar z$ are $O(s)$ for $\abs z\le Ku$: in the first case because $\mathcal K(z,\cdot)$ is smooth away from $z$, and in the second case because of the factor $1-\abs w^2$ in \eqref{e:kernel}. The images of $Y,Z$ produce at these points a field of size $O(u)$ with derivative $O(u^2)$. Hence $\dot C=O(u+s)$ and $\dot h/h=-iA/U^2+O(s+u^2)$. Over a time $O(s)$ this gives $\abs{C-C(t_1)}=O(us)$ and $\abs{\log(U/w)}=O(s^2)$, so the bounds on $C$ and $U$ improve. Also $m=s(1+O(s))$.
+
+Write $W=xe^{ia_W}$, $P=ye^{ia_P}$. For $H=\log m-p\log U+E$ the system \eqref{e:system} gives $\dot x=x^{-1}\partial_{a_W}H$ and $\dot\phi=-(x^{-1}\partial_x+y^{-1}\partial_y)H$, and the derivatives of $E$ with respect to $P,W$ are bounded. Put
+\[
+B=\frac{m^2}{r^2}=\frac{fg}{fg+r^2},\qquad 1-B=\frac{m^2}{fg}.
+\]
+Since $r^2=(x-y)^2+2xy(1-\cos\phi)$, one finds
+\begin{equation}\label{e:exterior}
+\dot x=\frac{By\sin\phi}{r^2}+O(1),\qquad\dot\phi=(1-B)\Big(\frac1f+\frac1g\Big)+O(1);
+\end{equation}
+here the term $B\,(2-(x/y+y/x)\cos\phi)/r^2$ in $\dot\phi$ is bounded and has been put into $O(1)$.
+
+\emph{The region $f\ge2s$.} Here $1-B\le Ks^2/f^2\le1/3$, so $r=O(s)$. As $r\ge m$ and $x-y=O(u^2)=o(s)$, the number $\sin\phi$ does not vanish, and
+\[
+\frac{y\abs{\sin\phi}}{r}=\sqrt{\frac yx}\,\Big(1-\frac{(x-y)^2}{r^2}\Big)^{1/2}\abs{\cos(\phi/2)}=1+O(L^2+s).
+\]
+Therefore $\dot x$ has the sign of $\sin\phi$ and
+\begin{equation}\label{e:radial}
+\abs{\dot x}=\frac1s\Big(1+O\Big(L^2+s+\frac{s^2}{f^2}\Big)\Big).
+\end{equation}
+At $t_1$ we have $\dot x>0$, so we may take $\phi(t_1)\in(0,Ks)$. Hence $x$ increases until $f=2s$, and by \eqref{e:radial} this takes the time $s(1-\rho+O(L^2+s))$, since $\int_\rho^{\sqrt{1-2s}}s^2(1-x^2)^{-2}dx=O(s)$.
+
+\emph{The region $f\le2s$.} Here $f,g$ are comparable to $s$ and $1-B$ is bounded below, so $\dot\phi$ is positive and comparable to $1/s$. The solution cannot leave the region while $\sin\phi>0$, because at $f=2s$ the sign of $\dot x$ is that of $\sin\phi$. It must leave it before $\phi$ reaches $2\pi$, because at $\phi=2\pi$ we would have $r=\abs{x-y}=O(u^2)<m$. So it leaves with $\sin\phi<0$, and since $r=O(s)$ there, with $\phi=2\pi-O(s)$. In particular $\phi$ passes through $\pi$, and then $r\ge\rho$, so $f,g=O(s)$. For the duration, $\sqrt{fg}=f(1+O(L))$ and $1/f+1/g=2(fg)^{-1/2}(1+O(L^2))$, so by \eqref{e:exterior}
+\[
+\frac{dt}{d\phi}=\frac{s}{2(1-B)^{3/2}}\big(1+O(L^2+s)\big)=\frac s2\big(1+O(B+L^2+s)\big).
+\]
+Here $B\le\min(1,Ks^2/\sin^2(\phi/2))$, and the integral of this bound over $(0,2\pi)$ is $O(s)$. Hence the time spent in the region is $s(\pi+O(L^2+s))$.
+
+After this $\sin\phi<0$, so by \eqref{e:radial} $x$ decreases all the way to $\rho$, in the time $s(1-\rho+O(L^2+s))$. The three times add up to the value in the statement. The same bounds hold for any initial part of the excursion, so it is shorter than $100s$ and the assumptions made at the beginning are justified; all gaps and the distances to the circle stay positive.
+
+Finally $\abs{\dot W}\le K/s$, because $r\ge cs$, $\abs{1-\bar WP}\ge r$ and $f\ge cs$; so $\arg W$ changes by $O(1)$. By \eqref{e:J}, $\mathrm{Re}(\bar vW)<0$, so $\arg v-\arg W$ stays in an interval of length $\pi$, and $\arg v$ changes by $O(1)$ too.
+\end{proof}
+
+\section{The return map}\label{s:return}
+
+\leavevmode\hypertarget{def:return}{}\phantomsection\label{par:return}%
+By Lemma~\ref{l:excursion} the solution from an entry state reaches again a configuration with $x=\rho$ and $\dot x<0$. Primes denote the values there, and $\theta'$ the phase at the following passage.
+
+\begin{proposition}\label{p:return}
+Let $\kappa\in(0,1)$. For an entry state with $U=u$ small and $\abs C\le\kappa u$ the configuration just described is an entry state, it is reached after the time $R\,(2+\pi+o(1))$, and
+\begin{equation}\label{e:return}
+\log\frac{u'}{u}=\varepsilon^4\big(Me^{-A^2k^2}\sin2\theta+o(1)\big),\qquad\abs{C'-C}=o(u\varepsilon^4).
+\end{equation}
+It depends continuously on the entry state. Along a continuous family of such entry states, continuous determinations of $\theta$ and $\theta'$ satisfy
+\begin{equation}\label{e:phase}
+\theta'=\theta-A(2+\pi)\lambda\,u'^{\,p-2}+O(1).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{l:excursion}, $u'=w(1+O(s^2))$ and $s^2=o(\varepsilon^4)$, so the first part of \eqref{e:return} follows from Lemma~\ref{l:change}. The second part follows from Lemma~\ref{l:drift}, since $us=o(u\varepsilon^4)$. Then $\abs{C'}\le\kappa u+o(u\varepsilon^4)\le u'$, and \eqref{e:q} shows that $q<0$, so we have an entry state. The time is the sum of the two halves of the passage (Lemma~\ref{l:time}) and of the excursion, that is $R\rho+s\rho+s(2-2\rho+\pi)+o(R)=R(2+\pi+o(1))$. All the sections which are crossed are crossed transversally, which gives the continuity.
+
+For \eqref{e:phase} we integrate the angular velocity of $h/n$ from one passage time $t_c$ to the next one. By \eqref{e:hbound} and the proof of Lemma~\ref{l:excursion}, $\arg h$ changes by $-A\int U^{-2}dt+O(1)$, and $\arg v$ changes by $O(1)$, by Lemma~\ref{l:pass} on the passages and Lemma~\ref{l:excursion} on the excursion. The integral consists of the second half of the passage, the excursion and the first half of the next passage. By Lemma~\ref{l:time} and Lemma~\ref{l:excursion} it equals
+\[
+\frac{s}{w^2}(\rho+2-2\rho+\pi)+\frac{\lambda u'^{\,p}}{u'^{\,2}}\rho+O\Big(\frac{sL}{w^2}+s^2\frac{s}{w^2}\Big).
+\]
+Here $s/w^2=\lambda w^{p-2}$ is of order $1/L$, so the error is bounded, and $w^{p-2}=u'^{\,p-2}(1+O(s^2))$. This gives \eqref{e:phase}.
+\end{proof}
+
+\section{Curves of initial data}\label{s:paths}
+
+This section chooses the initial data so that the phase has the same sign at every passage. We follow curves of entry states and show that the return map carries a part of each curve onto a new curve of the same kind.
+
+\leavevmode\hypertarget{def:paths}{}\phantomsection\label{par:paths}%
+Choose $\kappa\in(0,1/2)$ with $e^{-A^2\kappa^2}\ge0.95$, let $I=[\pi/12,\pi/4]$, and put
+\[
+\sigma=4(p-1),\qquad\delta(u)=\varepsilon^4=\lambda^4u^{\sigma}.
+\]
+By Proposition~\ref{p:return}, for every small $u$, every entry state with $\abs C\le\kappa u$ and $\theta\in I$ modulo $2\pi$ satisfies
+\begin{equation}\label{e:growth}
+0.4\,M\delta(u)\le\log\frac{u'}u\le1.1\,M\delta(u),\qquad\abs{C'}\le\kappa u'.
+\end{equation}
+Indeed $0.475M\le Me^{-A^2k^2}\sin2\theta\le M$. In the same way the upper bound can be replaced by $0.52\,M\delta(u)$ when $\theta=\pi/12$, and the lower bound by $0.93\,M\delta(u)$ when $\theta=\pi/4$.
+
+An \emph{admissible path} is a continuous family of entry states $z(\beta)$, $\beta\in[\beta_0,\beta_1]$, with $\abs C\le\kappa u$, where $u=u(\beta)$ is the value of $U$, such that a continuous determination of $\theta$ takes its values in one translate $I+2\pi j$, going from its left end at $\beta_0$ to its right end at $\beta_1$, and such that
+\begin{equation}\label{e:osc}
+\osc_\beta\log u\le M\delta(\underline u)/16,\qquad\underline u=\min_\beta u(\beta).
+\end{equation}
+
+\begin{lemma}\label{l:start}
+For every small $u$ there is an admissible path on which $U=u$.
+\end{lemma}
+
+\begin{proof}
+Take $W=\rho$, $C=0$ and $h=ue^{i\beta}$, that is $Y=(d/A)h$ and $Z=-(b/A)h$. For $r\in[R/2,2R]$ let $v$ be the number of modulus $r$ with $\mathrm{Re}\,v=-(\mu u^2+r^2)/(2\rho)$ and $\mathrm{Im}\,v>0$, and let $P=W+v$. Then $J=0$. By the estimates at the beginning of the proof of Lemma~\ref{l:pass}, $H-H_0=\log(r/R)+O(u^2+R^2)$, and its derivative in $r$ is $1/r+O(1)$. So there is exactly one $r(\beta)\in(R/2,2R)$ with $H=H_0$, and it is continuous and $2\pi$-periodic. Since $q=-\rho\,\mathrm{Im}\,v/r<0$, these are entry states. The phase $\theta$ at time $t_c$ equals $\beta$, plus the change of $\arg h$, minus the value of $\arg n$ at $t=0$ and its change, all of which are continuous and $2\pi$-periodic in $\beta$. Hence $\theta(\beta+2\pi)=\theta(\beta)+2\pi$, and $\theta$ takes all real values. Choose $j$ with $\theta(0)<\pi/12+2\pi j$, let $\beta_1$ be the first $\beta>0$ with $\theta=\pi/4+2\pi j$, and let $\beta_0$ be the last $\beta<\beta_1$ with $\theta=\pi/12+2\pi j$.
+\end{proof}
+
+\leavevmode\hypertarget{def:transport}{}\phantomsection\label{par:transport}%
+\begin{lemma}\label{l:transport}
+Let $z(\beta)$ be an admissible path with $\max u$ small enough in terms of $b,d,H_0$. Then there is a subinterval of $[\beta_0,\beta_1]$ on which the states $z'(\beta)$ of Proposition~\ref{p:return} form an admissible path.
+\end{lemma}
+
+\begin{proof}
+By \eqref{e:osc} and \eqref{e:growth}, $u/\underline u$, $\delta(u)/\delta(\underline u)$ and $u'/\underline u$ tend to $1$ uniformly as $\max u\to0$. By \eqref{e:growth} at the two ends and \eqref{e:osc},
+\[
+\log u'(\beta_1)-\log u'(\beta_0)\ge(0.93-0.52-1/16-o(1))M\delta(\underline u)\ge M\delta(\underline u)/4.
+\]
+Let $\Phi(z)=-A(2+\pi)\lambda z^{p-2}$ for $z>0$. It is increasing, and on the range of $u'$ its derivative in $\log z$ is at least $c_p\lambda\underline u^{p-2}/2$, where $c_p=A(2+\pi)(2-p)$. Hence
+\[
+\Phi(u'(\beta_1))-\Phi(u'(\beta_0))\ge c_pM\lambda^5\underline u^{5p-6}/8.
+\]
+This is as large as we please, because $p<6/5$. By \eqref{e:phase}, $\theta'=\theta+\Phi(u')+O(1)$, where $\theta(\beta_1)-\theta(\beta_0)=\pi/6$. So $\theta'(\beta_1)-\theta'(\beta_0)>4\pi$, and there is a subinterval on which $\theta'$ stays in one translate of $I$ and goes from its left end to its right end. For two points of this subinterval, \eqref{e:phase} shows that the values of $\Phi(u')$ differ by at most $\pi/3+K$, since each of $\theta$ and $\theta'$ varies by at most $\pi/6$. Therefore the oscillation of $\log u'$ on the subinterval is at most
+\[
+\frac{2(\pi/3+K)}{c_p\lambda\underline u^{p-2}},
+\]
+which is smaller than $M\delta(\underline u)/16$ because $\lambda\underline u^{p-2}\delta(\underline u)=\lambda^5\underline u^{5p-6}\to\infty$. Since $\min u'\ge\underline u$ and $\delta$ is increasing, \eqref{e:osc} holds for $u'$. The bound on $C'$ is in \eqref{e:growth}.
+\end{proof}
+
+\section{Proof of Theorem \ref{t:main}}\label{s:proof}
+
+\leavevmode\hypertarget{def:proof}{}\phantomsection\label{par:proof}%
+Fix $u_*>0$ so small that the estimates of Sections~\ref{s:coord}--\ref{s:paths} hold for $u\le4u_*$ and that $u'\le3u/2$ in \eqref{e:growth}. Let $u_{\rm in}<u_*$. Start with the path of Lemma~\ref{l:start} at $U=u_{\rm in}$ and apply Lemma~\ref{l:transport} repeatedly, restricting the parameter each time, until for the first time $\max u>u_*$. This happens after a finite number $N$ of steps, since each step multiplies every $u$ by at least $\exp(0.4M\delta(u_{\rm in}))$. Choose a point of the last path at which $u\ge u_*$, and let $e_0$ be the entry state there and $e_1,\dots,e_N$ the entry states before it, in reverse order of time, so that $e_N$ is the initial state. These are consecutive entry states of one solution. Their spacings $u_j$ satisfy $u_*(2/3)^j\le u_j\le3u_*/2$, and $N\to\infty$ as $u_{\rm in}\to0$.
+
+For fixed $j$ the states $e_j$ lie in a compact set of configurations with distinct points in $\mathbb D$: the spacing $U=u_j$ is bounded below, so is $r\ge R(u_j)/2$, and $\abs W=\rho$. By a diagonal argument there is a sequence of values $u_{\rm in}\to0$ along which $e_j$ converges for every $j$. We keep the notation for the limits. They are entry states with $\abs C\le\kappa u_j$ and $\theta\in I$, and the return map takes $e_{j+1}$ to $e_j$. By \eqref{e:growth},
+\[
+\log(u_j/u_{j+1})\ge0.4\,M\delta(u_{j+1}),
+\]
+so $u_j$ decreases as $j$ increases, and its limit is $0$, since a positive limit would contradict this inequality. The time $\tau_j$ from $e_{j+1}$ to $e_j$ is at most $K\lambda u_{j+1}^p$. Let $\nu=p-\sigma=4-3p>0$. From $e^t\ge1+t$,
+\[
+u_j^{\nu}-u_{j+1}^{\nu}\ge0.4\,\nu M\lambda^4u_{j+1}^{\nu+\sigma}=0.4\,\nu M\lambda^4u_{j+1}^{p}.
+\]
+The left side telescopes, hence $\sum_ju_{j+1}^p<\infty$ and $T=\sum_j\tau_j<\infty$.
+
+Let $z(t)$ be the solution of \eqref{e:system} with $z(0)=e_0$. It passes through $e_j$ at the time $-(\tau_0+\dots+\tau_{j-1})$, so it is defined on $(-T,0]$. Between $e_{j+1}$ and $e_j$ we have $U\le3u_{j+1}$ and $\abs C\le4u_{j+1}$. Hence $Y,Z\to0$ as $t\to-T$, and the solution cannot be continued beyond $-T$. In each of these time intervals there is a moment with $\phi=\pi$, at which $1-\abs P^2$ and $1-\abs W^2$ are $O(\lambda u_{j+1}^p)$, and a moment with $q=0$, at which $\abs W=(Q+r^2)/(2r)\to0$ and $\abs{P}\le\abs W+r\to0$. Finally, $\tilde z(t)=\overline{z(-t)}$ is a solution of \eqref{e:system} on $[0,T)$ with $H=H_0$ and $J=0$, and it has all the properties stated in Theorem~\ref{t:main}. \qed
+
+\section{Open problems}\label{s:open}
+
+(1) For which other strengths of the form $b,d,1,-1$ is there a collapse with the boundary? The estimates of Section~\ref{s:passage} need $bd>1$, so that the dipole is small compared with the spacing $u$ of $Y$ and $Z$. Lemma~\ref{l:transport} needs $bd<6/5$: across a path the phase varies by an amount of order $u^{5bd-6}$, which no longer grows as $u\to0$ when $bd\ge6/5$.
+
+(2) Is there a collapse with the boundary, in a bounded domain, along which the distance of a vortex to the boundary tends to zero? By the result recalled in Section~\ref{s:intro}, this is the only possibility when no group of strengths has total zero. Our construction cannot give it, because by Lemma~\ref{l:excursion} a dipole which reaches the circle always comes back to the centre.
+
+(3) Does Theorem~\ref{t:main} hold in other bounded domains, for instance in all smooth simply connected ones? The proof uses the conservation of $J$, which is special to the disk.
+
+(4) Which values $J\ne0$ admit a collapse with the boundary? If $U\to0$ and $\abs{P-W}\to0$, then $J$ is the limit of $(b+d)\abs C^2$. So for $J>0$ the pair $Y,Z$ of a similar solution would shrink around a point at distance $(J/(b+d))^{1/2}$ from the centre, which moves under the images, and the estimates of Section~\ref{s:passage}, made about the point $0$, would have to be redone in a moving frame.
+
+(5) By Donati's theorem \cite{D}, almost every initial configuration gives a global solution, so the initial positions of Theorem~\ref{t:main} form a set of measure zero. What is its Hausdorff dimension? The states $e_j$ of Section~\ref{s:proof} are obtained by compactness, which says nothing about how many limits there are.
+
+\section*{Acknowledgments}
+This work was done with AI agents, OpenAI Codex and Claude (Anthropic), connected to Math Brain~\cite{MathBrainRepo}, a research memory that Claude and Codex agents have built, and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Code and data availability}
+\begin{sloppypar}
+The source file and the compiled paper are at \url{https://github.com/yspennstate/point-vortex-boundary-collapse}. The Math Brain research memory used in the work is described at \url{https://github.com/yspennstate/math-brain-public}. The proofs do not rely on computer calculation.
+\end{sloppypar}
+
+\section*{Funding}
+Y.~Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a broader research project on AI proving mathematical problems. The author chose the research direction, asked for the work and directed it. OpenAI Codex agents proposed Theorem~\ref{t:main}, proved it and wrote out the proof. A Claude Sonnet 5.6 (Anthropic) agent checked the proof, computed the leading coefficient of Lemma~\ref{l:change} a second way and searched the literature. A second Claude Sonnet 5.6 agent checked the proof again and wrote the paper with its open problems. A third Claude Sonnet 5.6 agent, separate from the writer, checked the final text.
+
+The question of collapses with the boundary was raised by Donati, Godard-Cadillac and Iftimie~\cite{DGI}, and the results for three vortices which show that four are needed are in~\cite{Sh}, with the half-plane and the quadrant in~\cite{Y1,Y2}. We have not found Theorem~\ref{t:main} in the literature. The author takes full responsibility for the content of the paper.
+
+\begin{thebibliography}{99}
+\bibitem{DGI} \raggedright M.~Donati, L.~Godard-Cadillac and D.~Iftimie, \emph{On the dynamics of point vortices with positive intensities collapsing with the boundary}, Physica D \textbf{470} (2024), 134402. \url{https://doi.org/10.1016/j.physd.2024.134402}, \url{https://arxiv.org/abs/2403.17900}
+\bibitem{DG} \raggedright M.~Donati and L.~Godard-Cadillac, \emph{H\"older regularity for collapses of point vortices}, Nonlinearity \textbf{36} (2023), 5773. \url{https://doi.org/10.1088/1361-6544/acf7a4}, \url{https://arxiv.org/abs/2111.14230}
+\bibitem{D} \raggedright M.~Donati, \emph{Two-dimensional point vortex dynamics in bounded domains: global existence for almost every initial data}, SIAM J. Math. Anal. \textbf{54} (2022), 79--113. \url{https://doi.org/10.1137/21M1413213}, \url{https://arxiv.org/abs/2106.08288}
+\bibitem{GP} \raggedright F.~Grotto and U.~Pappalettera, \emph{Burst of point vortices and non-uniqueness of 2D Euler equations}, Arch. Rational Mech. Anal. \textbf{245} (2022), 89--125. \url{https://doi.org/10.1007/s00205-022-01784-2}
+\bibitem{LKZ} \raggedright X.~Leoncini, L.~Kuznetsov and G.~M.~Zaslavsky, \emph{Motion of three vortices near collapse}, Phys. Fluids \textbf{12} (2000), 1911. \url{https://doi.org/10.1063/1.870440}
+\bibitem{DKK} \raggedright T.~D.~Drivas, B.~A.~Khanikati and V.~A.~Khanikati, \emph{On the collapse of three point vortices on surfaces}, 2026. \url{https://arxiv.org/abs/2607.16490}
+\bibitem{Sh} \raggedright Y.~Shmalo, \emph{Point vortices in bounded planar domains: global existence for vortices of the same sign and for three vortices with generic strengths}, 2026. \url{https://doi.org/10.5281/zenodo.25676317}
+\bibitem{Y1} \raggedright C.~Yang, \emph{On the finite-time singularities of point-vortex systems I: the half-plane}, 2026. \url{https://arxiv.org/abs/2611.01014}
+\bibitem{Y2} \raggedright C.~Yang, \emph{On the finite-time singularities of point-vortex systems II: upper right quadrant}, 2026. \url{https://arxiv.org/abs/2611.30946}
+\bibitem{MathBrainRepo} \raggedright Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026, commit \texttt{1c676c4}. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} \raggedright Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}, commit \texttt{c21d1a2}.
+\bibitem{BrainFramework} \raggedright Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026, commit \texttt{f9dc6db}. \url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\phantomsection\label{app:notation}
+\begingroup\small\pdflinkmargin=0pt\relax\setlength{\tabcolsep}{9pt}\renewcommand{\arraystretch}{2.0}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.44\linewidth}>{\raggedright\arraybackslash}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.10\linewidth}}
+Symbol & Meaning & Section & Defined in\\ \hline
+\endhead
+$\mathbb D$, $z_i$, $z_1$, $z_N$, $\gamma_i$, $N$, $H$, $G$, $J$, $T$ & unit disk; positions and strengths; number of vortices; Hamiltonian; Green function; angular impulse; maximal time & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:system]{p.~\pageref*{par:system}}\\
+$\mathcal K$, $V$ & kernel of a vortex with its image; field of all images & \hyperref[s:coord]{\S\ref*{s:coord}} & \hyperref[par:kernel]{p.~\pageref*{par:kernel}}\\
+$Y$, $Z$, $P$, $W$, $b$, $d$, $p$, $A$, $\mu$, $C$, $h$, $U$, $v$, $r$, $x$, $y$ & the four vortices; strengths of the first two; product and sum; reduced strength; centre, difference and distance of $Y,Z$; difference and distance of $P,W$; moduli of $W$ and $P$ & \hyperref[s:coord]{\S\ref*{s:coord}} & \hyperref[par:coords]{p.~\pageref*{par:coords}}\\
+$Q$, $f$, $g$, $m$, $E$, $H_0$, $\lambda$ & $x^2-y^2$; $1-x^2$; $1-y^2$; energy length of the pair; remaining terms of $H$; value of $H$; its exponential & \hyperref[s:coord]{\S\ref*{s:coord}} & \hyperref[par:energy]{p.~\pageref*{par:energy}}\\
+$\rho$, $n$, $q$ & radius of the entry section; direction of $v$; signed projection of $W$ & \hyperref[s:coord]{\S\ref*{s:coord}} & \hyperref[par:entry]{p.~\pageref*{par:entry}}\\
+$u$, $R$, $\varepsilon$, $L$, $c$, $K$ & spacing at entry; size of the dipole; small ratio $R/u$; length $u^2/R$; constants & \hyperref[s:coord]{\S\ref*{s:coord}} & \hyperref[par:scales]{p.~\pageref*{par:scales}}\\
+$t_1$, $t_c$ & end of the passage; central time & \hyperref[s:passage]{\S\ref*{s:passage}} & \hyperref[par:passage]{p.~\pageref*{par:passage}}\\
+$\Pi$ & product of four gaps & \hyperref[s:passage]{\S\ref*{s:passage}} & \hyperref[par:gaps]{p.~\pageref*{par:gaps}}\\
+$C_0$, $v_0$, $r_0$, $\varphi$ & initial values; velocity field of the pair & \hyperref[s:passage]{\S\ref*{s:passage}} & \hyperref[par:drift]{p.~\pageref*{par:drift}}\\
+$\theta$, $k$, $M$ & phase; scaled centre; constant $8\pi A^2e^{-p}$ & \hyperref[s:passage]{\S\ref*{s:passage}} & \hyperref[par:phase]{p.~\pageref*{par:phase}}\\
+$\tau$, $\alpha$ & rescaled time; limit of $-W/L$ & \hyperref[s:passage]{\S\ref*{s:passage}} & \hyperref[par:change]{p.~\pageref*{par:change}}\\
+$K_1$ & a large constant & \hyperref[s:passage]{\S\ref*{s:passage}} & \hyperref[par:klarge]{p.~\pageref*{par:klarge}}\\
+$a$, $R_a$ & spacing at the outer end of a half passage; corresponding dipole size & \hyperref[s:passage]{\S\ref*{s:passage}} & \hyperref[par:time]{p.~\pageref*{par:time}}\\
+$w$, $s$, $\phi$, $B$, $a_W$, $a_P$ & spacing and dipole size during the excursion; angle from $P$ to $W$; $m^2/r^2$; arguments of $W$, $P$ & \hyperref[s:excursion]{\S\ref*{s:excursion}} & \hyperref[par:excursion]{p.~\pageref*{par:excursion}}\\
+$u'$, $C'$, $\theta'$ & values at the next entry and passage & \hyperref[s:return]{\S\ref*{s:return}} & \hyperref[par:return]{p.~\pageref*{par:return}}\\
+$\kappa$, $I$, $\sigma$, $\delta$, $\beta$, $\beta_0$, $\beta_1$, $\underline u$, $\osc$ & bound on $\abs C/u$; arc of phases; exponent $4(p-1)$; the number $\varepsilon^4$; parameter of a path; two parameter values; least spacing on it; oscillation & \hyperref[s:paths]{\S\ref*{s:paths}} & \hyperref[par:paths]{p.~\pageref*{par:paths}}\\
+$\Phi$, $c_p$ & leading part of the phase shift; constant in its derivative & \hyperref[s:paths]{\S\ref*{s:paths}} & \hyperref[par:transport]{p.~\pageref*{par:transport}}\\
+$u_*$, $u_{\rm in}$, $N$, $e_j$, $e_0$, $e_1$, $e_N$, $u_j$, $\tau_j$, $\nu$ & threshold; initial spacing; number of steps; entry states counted backwards; their spacings; return times; exponent $4-3p$ & \hyperref[s:proof]{\S\ref*{s:proof}} & \hyperref[par:proof]{p.~\pageref*{par:proof}}\\
+\end{longtable}\clearpage\endgroup
+\end{document}
